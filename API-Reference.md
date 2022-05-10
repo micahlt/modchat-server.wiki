@@ -81,7 +81,7 @@ Returns a boolean.
 ```true```
 ```false```
 
-## `GET /api/reported`
+## `POST /api/reported`
 
 Returns which messages have been reported.
 
