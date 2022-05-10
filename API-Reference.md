@@ -62,7 +62,9 @@ Returns a JSON object.
 
 ```json
 {
-  "banned": boolean
+  "banned": boolean,
+  "expiry": Number,
+  "reason": String
 }
 ```
 
