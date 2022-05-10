@@ -120,7 +120,6 @@ Deletes all traces of a message.
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| username  | body | name of moderator
 | room  | body | name of room
 | id  | body | ID of message
 | access_token  | body | authentication token for moderator
@@ -140,7 +139,6 @@ Logout a user from every device, tab, and browser.
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| myUsername  | body | name of moderator
 | username  | body | name of user who is getting logged out
 | access_token  | body | authentication token for moderator
 
@@ -159,8 +157,7 @@ Bans a user, making that user unable to login.
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| myUsername  | body | name of moderator
-| username  | body | name of user who is getting logged out
+| username  | body | name of user who is getting banned
 | access_token  | body | authentication token for moderator
 | time  | body | how long until a user is automatically unbanned using ```Date.now()```
 | reason  | body | why the user is being banned
@@ -179,8 +176,7 @@ Unban a user, allowing them to login after being banned.
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| myUsername  | body | name of moderator
-| username  | body | name of user who is getting logged out
+| username  | body | name of user who is getting unbanned
 | access_token  | body | authentication token for moderator
 
 Returns a status.
@@ -197,30 +193,9 @@ Mute a user, making a user unable to type a message for a period of time. Can al
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| myUsername  | body | name of moderator
-| username  | body | name of user who is getting logged out
+| username  | body | name of user who is getting muted
 | access_token  | body | authentication token for moderator
 | timeStamp  | body | how long a user should be muted using ```new Date(Date.now() + number of ms to be muted for)```, -50 for unmute
-
-Returns a status.
-
-```
-200: Success
-401: Unauthorized
-400: Bad Request
-```
-
-## `POST /api/session/ban/`
-
-Bans a user, making that user unable to login.
-
-| Field | Type  | Value |
-|-------|-------|-------|
-| myUsername  | body | name of moderator
-| username  | body | name of user who is getting logged out
-| access_token  | body | authentication token for moderator
-| time  | body | how long a user should be banned using ```Date.now()```
-| reason  | body | why the user is being banned
 
 Returns a status.
 
@@ -236,16 +211,15 @@ Report a message which makes a message show up in the Modpanel. You can also dis
 
 | Field | Type  | Value |
 |-------|-------|-------|
-| myUsername  | body | name of moderator
-| username  | body | name of user who is getting logged out
-| access_token  | body | authentication token for moderator
+| username  | body | name of user who is reporting a comment
+| access_token  | body | authentication token for user
 | room  | body | name of room
 | id  | body | id of message
 | type  | body | boolean, is message going to be reported or disregarded? (true/false)
 
 Returns a status.
 
-```
+``` 
 200: Success
 401: Unauthorized
 400: Bad Request
