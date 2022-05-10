@@ -70,7 +70,7 @@ Returns a JSON object.
 
 ## `GET /api/session/isMod/:username`
 
-Checks if a user is banned.
+Checks if a user is mod.
 
 | Field | Type  | Value |
 |-------|-------|-------|
@@ -163,7 +163,7 @@ Bans a user, making that user unable to login.
 |-------|-------|-------|
 | username  | body | name of user who is getting banned
 | access_token  | body | authentication token for moderator
-| time  | body | how long until a user is automatically unbanned using ```Date.now()```
+| timestamp  | body | how long until a user is automatically unbanned using ```Date.now()```
 | reason  | body | why the user is being banned
 
 Returns a status.
