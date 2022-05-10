@@ -85,7 +85,9 @@ Returns a boolean.
 
 Returns which messages have been reported.
 
-Nothing needs to be sent besides a GET request.
+| Field | Type  | Value |
+|-------|-------|-------|
+| access_token  | body | access token of moderator
 
 Returns a JSON object with all reported messages.
 
